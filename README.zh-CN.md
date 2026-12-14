@@ -71,8 +71,7 @@ final class Ticker implements ProcessInterface
 构建项目并启动它：
 
 ```bash
-skernel build
-php bin/bootstrap.php swoole:start
+skernel run swoole:start
 ```
 
 它会在服务器的日志行旁边每秒打印一次 `Ticker in worker 0`。按 Ctrl+C 停止进程池和服务器。
