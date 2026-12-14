@@ -71,8 +71,7 @@ final class Ticker implements ProcessInterface
 Build the project and start it:
 
 ```bash
-skernel build
-php bin/bootstrap.php swoole:start
+skernel run swoole:start
 ```
 
 It prints `Ticker in worker 0` every second next to the server's log lines. Press Ctrl+C to stop the pool and the server.
