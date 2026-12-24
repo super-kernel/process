@@ -97,7 +97,7 @@ It prints `Ticker in worker 0` every second next to the server's log lines. Pres
 
 ## Documentation
 
-The developer documentation covers declarations and coroutine choices, the manager, pool lifecycle and IPC, running under the main process, the error messages, and what not to do: [SuperKernel Process](https://github.com/super-kernel/.github/blob/main/docs/components/process.md).
+The developer documentation covers declarations and coroutine choices, the manager, pool lifecycle and IPC, running under the main process, the error messages, and what not to do: [SuperKernel Process](https://github.com/super-kernel/.github/blob/main/docs/en/components/process.md).
 
 ## License
 
