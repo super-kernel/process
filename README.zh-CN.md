@@ -97,7 +97,7 @@ skernel run swoole:start
 
 ## 文档
 
-开发者文档介绍了声明与协程选择、管理器、进程池生命周期与 IPC、在主进程下运行、错误消息以及不要这样做的事项：[SuperKernel Process](https://github.com/super-kernel/.github/blob/main/docs/components/process.zh-CN.md)。
+开发者文档介绍了声明与协程选择、管理器、进程池生命周期与 IPC、在主进程下运行、错误消息以及不要这样做的事项：[SuperKernel Process](https://github.com/super-kernel/.github/blob/main/docs/zh-CN/components/process.md)。
 
 ## 许可证
 
