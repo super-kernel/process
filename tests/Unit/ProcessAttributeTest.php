@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace SuperKernel\Process\Tests\Unit;
 
+use FilesystemIterator;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use ReflectionClass;
 use ReflectionException;
 use SuperKernel\Annotator\Cache\AnnotationCache;
-use SuperKernel\Annotator\Cache\SerializedPackageReferences;
-use SuperKernel\Annotator\Constants\CacheLayout;
+use SuperKernel\Annotator\Cache\AnnotationPublisher;
 use SuperKernel\Annotator\Exception\AnnotationCacheException;
 use SuperKernel\Annotator\Model\AttributeMetadata;
 use SuperKernel\Annotator\Model\PackageAnnotations;
@@ -27,7 +29,7 @@ use function file_get_contents;
 use function file_put_contents;
 use function mkdir;
 use function rmdir;
-use function serialize;
+use function str_ends_with;
 use function sys_get_temp_dir;
 use function tempnam;
 use function unlink;
@@ -77,16 +79,24 @@ final class ProcessAttributeTest extends TestCase
         mkdir($directory);
         $vendor = $this->createStub(VendorDirInterface::class);
         $vendor->method('__toString')->willReturn($directory);
+        $publisher = new AnnotationPublisher($vendor);
         $cache = new AnnotationCache($vendor);
         try {
-            mkdir($directory . '/.cache/annotations/acme', recursive: true);
-            file_put_contents($directory . '/.cache/annotations/acme/process.ser', $contents);
-            file_put_contents(
-                $directory . '/.cache/' . CacheLayout::IndexPath->value,
-                serialize(new SerializedPackageReferences([
-                    'acme/process' => 'before-null-coroutine',
-                ])),
-            );
+            // Publish a current build, then put the legacy record in place of the package's published record, so
+            // that the index stays the one the publisher wrote and only the record is from the old schema.
+            $publisher->publish($packages, [
+                new PackageAnnotations('acme/process', 'before-null-coroutine', [], [], []),
+            ]);
+            $records = [];
+            foreach (new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS),
+            ) as $entry) {
+                if (str_ends_with($entry->getPathname(), '/acme/process.ser')) {
+                    $records[] = $entry->getPathname();
+                }
+            }
+            self::assertCount(1, $records);
+            file_put_contents($records[0], $contents);
             $task = new ConfiguredProcess($directory . '/executed', true);
             $container = $this->createMock(ContainerInterface::class);
             $container->expects(self::exactly(2))->method('get')->with(ConfiguredProcess::class)->willReturn($task);
@@ -104,7 +114,7 @@ final class ProcessAttributeTest extends TestCase
             }
 
             // Current-schema snapshots still retain explicit false; only rebuilding omitted arguments yields null.
-            $cache->write($packages, [
+            $publisher->publish($packages, [
                 new PackageAnnotations('acme/process', 'before-null-coroutine', [
                     ConfiguredProcess::class => [
                         new AttributeMetadata(new Process(enableCoroutine: false)),
@@ -120,7 +130,7 @@ final class ProcessAttributeTest extends TestCase
             self::assertTrue($task->enableCoroutine);
 
             $declared = new ReflectionClass(ConfiguredProcess::class)->getAttributes(Process::class)[0];
-            $cache->write($packages, [
+            $publisher->publish($packages, [
                 new PackageAnnotations('acme/process', 'before-null-coroutine', [
                     ConfiguredProcess::class => [
                         new AttributeMetadata($declared->newInstance()),
@@ -135,8 +145,12 @@ final class ProcessAttributeTest extends TestCase
             self::assertTrue($newEntry->enableCoroutine);
             self::assertFileDoesNotExist($directory . '/executed');
         } finally {
-            $cache->invalidate();
-            rmdir($directory . '/.cache');
+            foreach (new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::CHILD_FIRST,
+            ) as $entry) {
+                $entry->isDir() ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
+            }
             rmdir($directory);
         }
     }
