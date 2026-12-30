@@ -6,6 +6,9 @@ namespace SuperKernel\Process\Exception;
 
 use OutOfBoundsException;
 
-final class ProcessNotFoundException extends OutOfBoundsException
+/**
+ * Reports a lookup of a process name that no registration holds.
+ */
+final class ProcessNotFoundException extends OutOfBoundsException implements ProcessExceptionInterface
 {
 }

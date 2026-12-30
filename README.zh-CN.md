@@ -80,11 +80,12 @@ skernel run swoole:start
 
 | 名称 | 类别 | 用途 |
 | --- | --- | --- |
-| `SuperKernel\Process\Attribute\Process` | 注解 | 声明后台进程，可带名称、工作进程数量和协程选择。 |
+| `SuperKernel\Process\Attribute\Process` | 注解 | 声明后台进程，可带可选的 `name`、工作进程数量 `workerNum` 和 `enableCoroutine`；省略 `enableCoroutine` 时沿用类自身的 `enableCoroutine`。 |
 | `SuperKernel\Process\Contract\ProcessInterface` | 接口 | 由后台进程实现：`enabled`、`enableCoroutine` 和 `execute()`。 |
 | `SuperKernel\Process\Contract\ProcessManagerInterface` | 接口 | 注册进程，设置进程池的 IPC，并启动或停止进程池。 |
 | `SuperKernel\Process\Manager\ProcessManager` | 类 | 管理器，用于在没有容器的情况下运行进程池。 |
 | `SuperKernel\Process\Definition\ProcessDefinition` | 类 | 用自己的选项包装一个 `callable(Pool, int): void`。 |
+| `SuperKernel\Process\Exception\ProcessExceptionInterface` | 接口 | 本包的每个异常都实现它。 |
 
 ## 需要了解的行为
 

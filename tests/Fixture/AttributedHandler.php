@@ -8,7 +8,7 @@ use SuperKernel\Process\Attribute\Process;
 use SuperKernel\Process\Contract\ProcessInterface;
 use Swoole\Process\Pool;
 
-#[Process('jobs', workNums: 2)]
+#[Process('jobs', workerNum: 2)]
 final class AttributedHandler implements ProcessInterface
 {
     public bool $enabled { get => true; }

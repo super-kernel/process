@@ -148,8 +148,8 @@ final class ProcessManagerProviderTest extends TestCase
         $annotations = $this->createMock(AnnotationCollectorInterface::class);
         $annotations->expects(self::once())->method('getClassesWithAttribute')->with(Process::class)->willReturn([
             AttributedHandler::class => [
-                new AttributeMetadata(new Process('enabled', workNums: 2)),
-                new AttributeMetadata(new Process('zero', workNums: 0)),
+                new AttributeMetadata(new Process('enabled', workerNum: 2)),
+                new AttributeMetadata(new Process('zero', workerNum: 0)),
             ],
         ]);
         $container = $this->createMock(ContainerInterface::class);
@@ -187,7 +187,7 @@ final class ProcessManagerProviderTest extends TestCase
                 new AttributeMetadata(new Process()),
             ],
             ConfiguredProcess::class => [
-                new AttributeMetadata(new Process(null, workNums: 2)),
+                new AttributeMetadata(new Process(null, workerNum: 2)),
             ],
         ]);
         $container = $this->createMock(ContainerInterface::class);
@@ -218,12 +218,12 @@ final class ProcessManagerProviderTest extends TestCase
 
     /** @throws Throwable When fixture setup or the operation under test throws */
     #[DataProvider('invalidDeclarations')]
-    public function testInvalidMarkedClassesAreRejectedEvenWithZeroProcesses(int $workNums): void
+    public function testInvalidMarkedClassesAreRejectedEvenWithZeroProcesses(int $workerNum): void
     {
         $annotations = $this->createStub(AnnotationCollectorInterface::class);
         $annotations->method('getClassesWithAttribute')->willReturn([
             InvalidProcess::class => [
-                new AttributeMetadata(new Process('invalid', $workNums)),
+                new AttributeMetadata(new Process('invalid', $workerNum)),
             ],
         ]);
         $container = $this->createMock(ContainerInterface::class);
@@ -239,7 +239,7 @@ final class ProcessManagerProviderTest extends TestCase
         $annotations = $this->createStub(AnnotationCollectorInterface::class);
         $annotations->method('getClassesWithAttribute')->willReturn([
             AttributedHandler::class => [
-                new AttributeMetadata(new Process('zero', workNums: 0)),
+                new AttributeMetadata(new Process('zero', workerNum: 0)),
             ],
         ]);
         $container = $this->createMock(ContainerInterface::class);
@@ -268,7 +268,7 @@ final class ProcessManagerProviderTest extends TestCase
         $annotations = $this->createStub(AnnotationCollectorInterface::class);
         $annotations->method('getClassesWithAttribute')->willReturn([
             AttributedHandler::class => [
-                new AttributeMetadata(new Process('first', workNums: 2, enableCoroutine: true)),
+                new AttributeMetadata(new Process('first', workerNum: 2, enableCoroutine: true)),
                 new AttributeMetadata(new Process('second')),
             ],
         ]);
@@ -305,7 +305,7 @@ final class ProcessManagerProviderTest extends TestCase
         $annotations = $this->createStub(AnnotationCollectorInterface::class);
         $annotations->method('getClassesWithAttribute')->willReturn([
             AttributedHandler::class => [
-                new AttributeMetadata(new Process('worker', workNums: 2)),
+                new AttributeMetadata(new Process('worker', workerNum: 2)),
                 new AttributeMetadata(new Process('worker:0')),
             ],
         ]);

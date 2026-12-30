@@ -6,6 +6,9 @@ namespace SuperKernel\Process\Exception;
 
 use RuntimeException;
 
-final class ProcessException extends RuntimeException
+/**
+ * Reports a failed start, run, or shutdown of the process pool.
+ */
+final class ProcessException extends RuntimeException implements ProcessExceptionInterface
 {
 }

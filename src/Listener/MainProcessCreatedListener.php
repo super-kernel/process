@@ -12,7 +12,11 @@ use SuperKernel\Swoole\Event\MainProcessCreated;
 
 use const PHP_INT_MIN;
 
-/** Mounts an independent Pool parent beneath MainProcess after process registration. */
+/**
+ * Mounts an independent Pool parent beneath MainProcess after process registration.
+ *
+ * @internal mounts the registered process pool on the main process; discovered through #[Listener]
+ */
 #[Listener(priority: PHP_INT_MIN)]
 final readonly class MainProcessCreatedListener implements ListenerInterface
 {

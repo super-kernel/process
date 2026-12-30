@@ -18,11 +18,11 @@ final readonly class Process
      */
     public function __construct(
         public ?string $name = null,
-        public int     $workNums = 1,
+        public int     $workerNum = 1,
         public ?bool   $enableCoroutine = null,
     )
     {
-        if (0 > $workNums || 1024 < $workNums) {
+        if (0 > $workerNum || 1024 < $workerNum) {
             throw new InvalidArgumentException('Process count must be between 0 and 1024.');
         }
     }
