@@ -17,12 +17,13 @@ use SuperKernel\Process\Manager\ProcessManager;
 
 use function is_a;
 
+/** @internal The container calls it for ProcessManagerInterface; inject that interface instead. */
 #[FactoryProvider(ProcessManagerInterface::class)]
 final class ProcessManagerProvider
 {
     /**
      * @throws InvalidArgumentException    if a marked class or resolved service does not implement ProcessInterface
-     * @throws ContainerExceptionInterface if the container cannot resolve a task with nonzero workNums
+     * @throws ContainerExceptionInterface if the container cannot resolve a task with nonzero workerNum
      * @throws LogicException              if names are empty/duplicated or the worker registration limit is exceeded
      */
     public function __invoke(
@@ -38,7 +39,7 @@ final class ProcessManagerProvider
             $process = null;
             foreach ($attributes as $metadata) {
                 $attribute = $metadata->attribute();
-                if (0 === $attribute->workNums) {
+                if (0 === $attribute->workerNum) {
                     continue;
                 }
                 $process ??= $container->get($class);
@@ -46,7 +47,7 @@ final class ProcessManagerProvider
                     throw new InvalidArgumentException('Invalid process container binding: ' . $class);
                 }
                 $manager->addBatch(
-                    $attribute->workNums,
+                    $attribute->workerNum,
                     $process,
                     $attribute->enableCoroutine,
                     $attribute->name ?? $class,

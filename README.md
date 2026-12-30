@@ -80,11 +80,12 @@ It prints `Ticker in worker 0` every second next to the server's log lines. Pres
 
 | Name | Kind | Purpose |
 | --- | --- | --- |
-| `SuperKernel\Process\Attribute\Process` | Attribute | Declares a background process with an optional name, a worker count, and a coroutine choice. |
+| `SuperKernel\Process\Attribute\Process` | Attribute | Declares a background process with an optional `name`, a worker count `workerNum`, and `enableCoroutine`, which, when omitted, follows the class's own `enableCoroutine`. |
 | `SuperKernel\Process\Contract\ProcessInterface` | Interface | Implemented by a background process: `enabled`, `enableCoroutine`, and `execute()`. |
 | `SuperKernel\Process\Contract\ProcessManagerInterface` | Interface | Registers processes, sets the pool's IPC, and starts or stops the pool. |
 | `SuperKernel\Process\Manager\ProcessManager` | Class | The manager, for running a pool without the container. |
 | `SuperKernel\Process\Definition\ProcessDefinition` | Class | Wraps a `callable(Pool, int): void` with its own options. |
+| `SuperKernel\Process\Exception\ProcessExceptionInterface` | Interface | Implemented by every exception of the package. |
 
 ## Behavior to know
 

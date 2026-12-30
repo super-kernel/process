@@ -1,6 +1,6 @@
 {
     "name": "super-kernel/process",
-    "description": "Background process supervision and direct IPC for SuperKernel.",
+    "description": "Background processes as the workers of one Swoole process pool, with pool-wide IPC, for SuperKernel.",
     "type": "library",
     "license": "MIT",
     "require": {
@@ -12,7 +12,6 @@
         "psr/container": "^2.0.2",
         "super-kernel/attribute": "self.version",
         "super-kernel/contract": "self.version",
-        "super-kernel/server": "self.version",
         "super-kernel/swoole": "self.version"
     },
     "require-dev": {
